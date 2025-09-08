@@ -7,49 +7,20 @@ const Experience = () => {
 
   const experiences = [
     {
-      title: 'Job Simulation Trainee',
-      company: 'British Airways (Forage)',
-      period: 'July 2025',
-      location: 'Remote',
-      description: 'Scraped and analysed customer review data to uncover findings and built a predictive model to understand factors that influence buying behaviour.',
-      skills: ['Data Science', 'Predictive Modeling', 'Data Analysis', 'Python'],
-      type: 'Job Simulation'
+      title: 'Data and Tech Intern',
+      company: 'Ford GTB Center, Chennai',
+      period: 'Jul 2025-Aug 2025 (2 months)',
+      location: 'On-Site',
+      skills: ['Alteryx', 'Qlik Sense', 'Jira', 'Confluence'],
+      type: 'Intern'
     },
     {
-      title: 'Job Simulation Trainee',
-      company: 'Deloitte Australia (Forage)',
-      period: 'Jun 2025',
-      location: 'Remote',
-      description: 'Created a Tableau dashboard for forensic data analysis and used Excel to classify anomalies for stakeholders.',
-      skills: ['Tableau', 'Excel', 'Data Analysis', 'Forensic Analytics'],
-      type: 'Job Simulation'
-    },
-    {
-      title: 'ML Project Intern',
-      company: 'Infosys Springboard',
-      period: 'Nov 2024 - Jan 2025',
-      location: 'Remote',
-      description: 'Built a time-series ML model to predict Tesla stock prices and led 25+ interns.',
-      skills: ['Machine Learning', 'Time Series', 'Python', 'Leadership'],
-      type: 'Internship'
-    },
-    {
-      title: 'Data Science Intern',
-      company: 'Intrnforte',
-      period: 'Sep 2024 - Nov 2024',
-      location: 'Remote',
-      description: 'Designed models for housing price and loan repayment prediction.',
-      skills: ['Data Science', 'Predictive Modeling', 'Python', 'Machine Learning'],
-      type: 'Internship'
-    },
-    {
-      title: 'Web Developer',
-      company: 'Anna University Regional Campus',
-      period: 'Aug 2024 - Sep 2024',
-      location: 'Coimbatore, India',
-      description: 'Built a website with Vue.js and Tailwind CSS, enhancing UI/UX, performance, and accessibility.',
-      skills: ['Vue.js', 'Tailwind CSS', 'UI/UX', 'Web Development'],
-      type: 'Project'
+      title: 'Full Stack Developer Intern',
+      company: 'Ultrafly Solutions Private LTD, Coimbatore',
+      period: 'Aug 2024-Sept 2024',
+      location: 'On-Site',
+      skills: ['Fullstack', 'Frontend', 'Database'],
+      type: 'Intern'
     }
   ];
 
@@ -59,7 +30,7 @@ const Experience = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const index = parseInt(entry.target.getAttribute('data-index') || '0');
-            setVisibleItems(prev => [...prev, index]);
+            setVisibleItems((prev) => [...prev, index]);
           }
         });
       },
@@ -74,24 +45,52 @@ const Experience = () => {
   }, []);
 
   return (
-    <section id="experience" className="py-20">
-      <div className="container mx-auto px-6">
+    <section id="experience" className="relative py-20 overflow-hidden">
+      {/* Background Gradient */}
+      <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900"></div>
+
+        {/* Stars (floating particles) */}
+        <div className="absolute inset-0">
+          {[...Array(80)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-teal-400 rounded-full animate-pulse opacity-70"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${2 + Math.random() * 2}s`,
+              }}
+            />
+          ))}
+        </div>
+
+        {/* Glowing Nebula Effects */}
+        <div className="absolute inset-0 opacity-30">
+          <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-r from-teal-400/20 to-purple-400/20 rounded-full blur-3xl animate-bounce"></div>
+          <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-purple-400/20 to-pink-400/20 rounded-full blur-3xl animate-pulse"></div>
+        </div>
+      </div>
+
+      {/* Content */}
+      <div className="container mx-auto px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-teal-400 to-purple-400 bg-clip-text text-transparent">
                 Experience
               </span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-400 mx-auto mb-8"></div>
+            <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-purple-400 mx-auto mb-8"></div>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              My journey through various roles and projects that have shaped my expertise in AI, data science, and software development.
+              My journey through roles and projects that have shaped my expertise in AI, data science, and software development.
             </p>
           </div>
 
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-cyan-400 to-purple-400"></div>
+            <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 h-full w-0.5 bg-gradient-to-b from-teal-400 to-purple-400"></div>
 
             <div className="space-y-12">
               {experiences.map((exp, index) => (
@@ -108,18 +107,22 @@ const Experience = () => {
                   }`}
                 >
                   {/* Timeline dot */}
-                  <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-4 h-4 bg-gradient-to-r from-cyan-400 to-purple-400 rounded-full border-4 border-slate-900 z-10"></div>
+                  <div className="absolute left-4 md:left-1/2 transform md:-translate-x-1/2 w-5 h-5 bg-gradient-to-r from-teal-400 to-purple-400 rounded-full border-4 border-slate-900 z-10 shadow-lg shadow-teal-400/50"></div>
 
-                  {/* Content */}
-                  <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'} ml-12 md:ml-0`}>
-                    <div className="bg-slate-800/50 p-6 rounded-xl border border-slate-700/50 hover:border-cyan-500/50 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl">
+                  {/* Card Content */}
+                  <div
+                    className={`w-full md:w-1/2 ${
+                      index % 2 === 0 ? 'md:pr-12' : 'md:pl-12'
+                    } ml-12 md:ml-0`}
+                  >
+                    <div className="bg-slate-800/70 p-6 rounded-xl border border-slate-700/50 hover:border-teal-400/50 transition-all duration-300 transform hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30">
                       <div className="flex items-start justify-between mb-4">
                         <div>
-                          <span className="inline-block px-3 py-1 bg-cyan-500/20 text-cyan-400 text-sm rounded-full mb-2">
+                          <span className="inline-block px-3 py-1 bg-teal-500/20 text-teal-400 text-sm rounded-full mb-2">
                             {exp.type}
                           </span>
                           <h3 className="text-xl font-bold text-white mb-1">{exp.title}</h3>
-                          <h4 className="text-lg text-cyan-400 font-semibold">{exp.company}</h4>
+                          <h4 className="text-lg text-teal-400 font-semibold">{exp.company}</h4>
                         </div>
                       </div>
 
@@ -133,8 +136,6 @@ const Experience = () => {
                           <span>{exp.location}</span>
                         </div>
                       </div>
-
-                      <p className="text-gray-300 mb-4 leading-relaxed">{exp.description}</p>
 
                       <div className="flex flex-wrap gap-2">
                         {exp.skills.map((skill, skillIndex) => (

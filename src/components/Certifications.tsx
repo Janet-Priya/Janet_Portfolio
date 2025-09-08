@@ -7,53 +7,25 @@ const Certifications = () => {
 
   const certifications = [
     {
-      title: 'IBM Professional Data Science',
-      issuer: 'IBM',
-      date: 'Mar 2025',
-      description: 'Comprehensive program covering data science methodology, Python programming, data analysis, machine learning, and data visualization.',
+      title: 'OCI Generative AI Professional certification',
+      issuer: 'Oracle',
+      date: 'Aug 2025',
+      description: 'Comprehensive program covering LLMs,RAG models as well as implementing Gen AI techniques in the Oracle environment.',
       gradient: 'from-blue-500 to-cyan-500'
     },
     {
-      title: 'Intro to Data Science, AI, DL',
-      issuer: 'Infosys Springboard',
-      date: 'Aug 2024',
-      description: 'Foundational certification in data science, artificial intelligence, and deep learning concepts.',
+      title: 'Google Advanced Data Analytics certification',
+      issuer: 'Google',
+      date: 'Jul 2025',
+      description: 'Advanced certification in Data Analytics tools, Data visualisation and Statistics',
       gradient: 'from-purple-500 to-pink-500'
     },
     {
-      title: 'AI Primer',
-      issuer: 'Infosys Springboard',
-      date: 'Aug 2024',
-      description: 'Introduction to artificial intelligence fundamentals and practical applications.',
-      gradient: 'from-green-500 to-teal-500'
-    },
-    {
-      title: 'Generative AI',
-      issuer: 'Infosys Springboard',
-      date: 'Aug 2024',
-      description: 'Advanced certification in generative AI technologies and large language models.',
-      gradient: 'from-orange-500 to-red-500'
-    },
-    {
-      title: 'AI/ML for Geodata',
-      issuer: 'IIRS',
+      title: 'Data Analytics Essentials',
+      issuer: 'CISCO ',
       date: 'Oct 2024',
-      description: 'Specialized certification in applying AI and ML techniques to geospatial data analysis.',
-      gradient: 'from-indigo-500 to-purple-500'
-    },
-    {
-      title: 'Journey to Cloud',
-      issuer: 'IBM',
-      date: 'Sep 2024',
-      description: 'Comprehensive cloud computing certification covering IBM Cloud services and deployment.',
-      gradient: 'from-cyan-500 to-blue-500'
-    },
-    {
-      title: 'Data Science',
-      issuer: 'Intrnforte',
-      date: 'Sep-Nov 2024',
-      description: 'Practical data science certification with hands-on project experience.',
-      gradient: 'from-yellow-500 to-orange-500'
+      description: 'Learning the foundations of Data Analytics and its related tools',
+      gradient: 'from-green-500 to-teal-500'
     }
   ];
 

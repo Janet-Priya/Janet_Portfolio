@@ -19,7 +19,6 @@ const Header = () => {
     { href: '#projects', label: 'Projects' },
     { href: '#skills', label: 'Skills' },
     { href: '#certifications', label: 'Certifications' },
-    { href: '#blogs', label: 'Blogs' },
     { href: '#contact', label: 'Contact' },
   ];
 
@@ -32,7 +31,7 @@ const Header = () => {
   const handleDownloadResume = () => {
     const link = document.createElement('a');
     link.href = '/ProfessionalResume.pdf';
-    link.download = 'Abinandida_R_Resume.pdf';
+    link.download = 'Janet_Priya.pdf';
     link.click();
   };
 
@@ -43,7 +42,7 @@ const Header = () => {
       <nav className="container mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
-            Abinandida R
+            Janet Anand
           </div>
 
           {/* Desktop Navigation */}

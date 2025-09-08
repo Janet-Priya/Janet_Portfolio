@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, Brain, TrendingUp, Rocket, Home, DollarSign, Users } from 'lucide-react';
+import { Github, Brain, TrendingUp, Rocket, DollarSign } from 'lucide-react';
 
 const Projects = () => {
   const [visibleItems, setVisibleItems] = useState<number[]>([]);
@@ -7,46 +7,36 @@ const Projects = () => {
 
   const projects = [
     {
-      title: 'CompanionAI',
-      description: 'AI-powered healthcare companion with advanced NLP and emotion analysis capabilities for personalized health monitoring and intelligent conversation.',
+      title: 'Gemma 3n for Tamil Oral Heritage Analysis',
+      description:
+        'Prototype leveraging the Gemma 3n model for Tamil dialect translation & analysis, fine-tuned using Unsloth.',
       icon: <Brain className="w-8 h-8" />,
-      tech: ['Python', 'TensorFlow', 'NLP', 'Emotion Analysis', 'Healthcare AI'],
-      gradient: 'from-cyan-500 to-blue-500'
+      tech: ['Gradio', 'Gemma 3n', 'Librosa', 'Unsloth'],
+      gradient: 'from-teal-400 to-cyan-500'
     },
     {
-      title: 'Tesla Stock Prediction',
-      description: 'Advanced time-series machine learning model for Tesla stock price prediction using historical data and market sentiment analysis.',
+      title: 'Lone Wanderer',
+      description:
+        'AI emotional RPG-style companion built with Lovable AI in under 4 hours for the AI Lovable Hackathon.',
       icon: <TrendingUp className="w-8 h-8" />,
-      tech: ['Python', 'Time Series', 'Machine Learning', 'Financial Analysis', 'LSTM'],
-      gradient: 'from-purple-500 to-pink-500'
+      tech: ['Lovable AI', 'Hugging Face API'],
+      gradient: 'from-fuchsia-500 to-purple-500'
     },
     {
-      title: 'Falcon 9 Landing Prediction',
-      description: 'Machine learning model to predict SpaceX Falcon 9 first stage landing success using historical launch data and mission parameters.',
+      title: 'Tanglish Tweets Sentiment Analysis',
+      description:
+        'Multilingual sentiment analysis using XLMRoberta with ~70% accuracy on Tanglish datasets.',
       icon: <Rocket className="w-8 h-8" />,
-      tech: ['Python', 'Machine Learning', 'Data Analysis', 'Classification', 'SpaceX API'],
-      gradient: 'from-green-500 to-teal-500'
+      tech: ['Python', 'XLM Roberta'],
+      gradient: 'from-emerald-400 to-green-500'
     },
     {
-      title: 'Loan Repayment Prediction',
-      description: 'Intelligent system to forecast loan repayment probabilities using machine learning algorithms and risk assessment models.',
+      title: 'English Premier League Data Analysis',
+      description:
+        'EDA in Python with interactive Power BI dashboards visualizing EPL team performances (2023-24).',
       icon: <DollarSign className="w-8 h-8" />,
-      tech: ['Python', 'Classification', 'Risk Assessment', 'Financial ML', 'Credit Scoring'],
-      gradient: 'from-orange-500 to-red-500'
-    },
-    {
-      title: 'Housing Price Prediction',
-      description: 'Comprehensive ML models for property price prediction using multiple regression techniques and feature engineering.',
-      icon: <Home className="w-8 h-8" />,
-      tech: ['Python', 'Regression Analysis', 'Feature Engineering', 'Real Estate', 'Pandas'],
-      gradient: 'from-indigo-500 to-purple-500'
-    },
-    {
-      title: 'Personalized Budget Planner Multi-Agent AI System',
-      description: 'Full-stack budgeting assistant using chained AI agents for personalized financial planning and expense management.',
-      icon: <Users className="w-8 h-8" />,
-      tech: ['Python', 'Multi-Agent AI', 'Full Stack', 'Financial Planning', 'Vue.js'],
-      gradient: 'from-yellow-500 to-orange-500'
+      tech: ['Python', 'EDA', 'Power BI'],
+      gradient: 'from-amber-400 to-orange-500'
     }
   ];
 
@@ -56,7 +46,7 @@ const Projects = () => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             const index = parseInt(entry.target.getAttribute('data-index') || '0');
-            setVisibleItems(prev => [...prev, index]);
+            setVisibleItems((prev) => [...prev, index]);
           }
         });
       },
@@ -71,70 +61,69 @@ const Projects = () => {
   }, []);
 
   return (
-    <section id="projects" className="py-20 bg-slate-800/50">
+    <section id="projects" className="py-20 bg-gradient-to-b from-slate-900 via-slate-800 to-slate-900">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
+          {/* Section Header */}
           <div className="text-center mb-16">
             <h2 className="text-4xl md:text-5xl font-bold mb-6">
-              <span className="bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-teal-400 to-fuchsia-500 bg-clip-text text-transparent">
                 Featured Projects
               </span>
             </h2>
-            <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-400 mx-auto mb-8"></div>
-            <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              A showcase of my work in AI, machine learning, and data science projects that demonstrate practical applications and innovative solutions.
+            <div className="w-24 h-1 bg-gradient-to-r from-teal-400 to-fuchsia-500 mx-auto mb-8"></div>
+            <p className="text-gray-300 text-lg max-w-2xl mx-auto">
+              A peek into my AI, ML, and data adventures — where creativity meets code 🚀✨
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {/* Projects Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
             {projects.map((project, index) => (
               <div
                 key={index}
                 ref={(el) => (itemRefs.current[index] = el)}
                 data-index={index}
-                className={`group bg-slate-700/50 rounded-xl border border-slate-600/50 overflow-hidden hover:border-cyan-500/50 transition-all duration-500 transform hover:scale-105 hover:shadow-2xl ${
-                  visibleItems.includes(index)
-                    ? 'opacity-100 translate-y-0'
-                    : 'opacity-0 translate-y-10'
-                }`}
-                style={{ transitionDelay: `${index * 100}ms` }}
+                className={`relative bg-white/10 backdrop-blur-lg rounded-2xl border border-white/20 shadow-xl p-6 transition-all duration-700 transform hover:scale-105 hover:shadow-2xl
+                  ${visibleItems.includes(index) ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}
+                `}
+                style={{ transitionDelay: `${index * 120}ms` }}
               >
-                <div className={`h-2 bg-gradient-to-r ${project.gradient}`}></div>
-                
-                <div className="p-6">
-                  <div className={`inline-flex p-3 rounded-lg bg-gradient-to-r ${project.gradient} mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                    <div className="text-white">{project.icon}</div>
-                  </div>
+                {/* Icon */}
+                <div
+                  className={`inline-flex p-3 rounded-xl bg-gradient-to-r ${project.gradient} text-white mb-4`}
+                >
+                  {project.icon}
+                </div>
 
-                  <h3 className="text-xl font-bold text-white mb-3 group-hover:text-cyan-400 transition-colors duration-200">
-                    {project.title}
-                  </h3>
+                {/* Title */}
+                <h3 className="text-xl font-bold text-white mb-2">{project.title}</h3>
 
-                  <p className="text-gray-400 mb-4 leading-relaxed text-sm">
-                    {project.description}
-                  </p>
+                {/* Description */}
+                <p className="text-gray-300 mb-4 text-sm leading-relaxed">{project.description}</p>
 
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {project.tech.map((tech, techIndex) => (
-                      <span
-                        key={techIndex}
-                        className="px-2 py-1 bg-slate-600/50 text-gray-300 text-xs rounded border border-slate-500/50 hover:border-cyan-400/50 transition-colors duration-200"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                {/* Tech Stack */}
+                <div className="flex flex-wrap gap-2">
+                  {project.tech.map((tech, techIndex) => (
+                    <span
+                      key={techIndex}
+                      className="px-3 py-1 bg-slate-800 text-teal-300 text-xs rounded-lg border border-slate-600 hover:border-fuchsia-400 transition-all duration-200"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
               </div>
             ))}
           </div>
 
-          <div className="text-center mt-12">
+          {/* View More */}
+          <div className="text-center mt-16">
             <a
-              href="https://github.com/camelia409"
+              href="https://github.com/Janet-Priya"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center space-x-2 bg-gradient-to-r from-cyan-500 to-purple-500 px-6 py-3 rounded-lg text-white font-semibold hover:from-cyan-600 hover:to-purple-600 transition-all duration-200 transform hover:scale-105"
+              className="inline-flex items-center space-x-2 px-6 py-3 rounded-xl bg-gradient-to-r from-teal-500 to-fuchsia-500 text-white font-semibold hover:from-teal-600 hover:to-fuchsia-600 transition-all duration-300 transform hover:scale-105"
             >
               <Github size={20} />
               <span>View All Projects</span>

@@ -36,8 +36,8 @@ const Contact = () => {
   const handleDownloadResume = () => {
     // This would generate a PDF from resume data
     const link = document.createElement('a');
-    link.href = '/ProfessionalResume.pdf';
-    link.download = 'Abinandida_R_Resume.pdf';
+    link.href = '/ProfessionalResume(3).pdf';
+    link.download = 'ProfessionalResume(3).pdf';
     link.click();
   };
 
@@ -45,14 +45,14 @@ const Contact = () => {
     {
       icon: <Mail className="w-6 h-6" />,
       title: 'Email',
-      value: 'abinandida4@gmail.com',
-      link: 'mailto:abinandida4@gmail.com',
+      value: 'janetpriyaanand@outlook.com',
+      link: 'mailto:janetpriyaanand@outlook.com',
       gradient: 'from-cyan-500 to-blue-500'
     },
     {
       icon: <MapPin className="w-6 h-6" />,
       title: 'Location',
-      value: 'Coimbatore, India',
+      value: 'Chennai, India',
       link: null,
       gradient: 'from-purple-500 to-pink-500'
     },
@@ -69,19 +69,19 @@ const Contact = () => {
     {
       icon: <Github className="w-6 h-6" />,
       name: 'GitHub',
-      url: 'https://github.com/camelia409',
+      url: 'https://github.com/Janet-Priya',
       gradient: 'from-gray-600 to-gray-800'
     },
     {
       icon: <Linkedin className="w-6 h-6" />,
       name: 'LinkedIn',
-      url: 'https://linkedin.com/in/abinandida-r-377128258',
+      url: 'https://linkedin.com/in/janet-priya-a-b6b6bb2aa',
       gradient: 'from-blue-600 to-blue-800'
     },
     {
       icon: <Mail className="w-6 h-6" />,
       name: 'Email',
-      url: 'mailto:abinandida4@gmail.com',
+      url: 'mailto:janetpriyaanand@outlook.com',
       gradient: 'from-red-500 to-red-700'
     }
   ];
@@ -98,7 +98,7 @@ const Contact = () => {
             </h2>
             <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-purple-400 mx-auto mb-8"></div>
             <p className="text-gray-400 text-lg max-w-2xl mx-auto">
-              I'm always open to discussing new opportunities, collaborations, or just having a chat about AI and technology. Let's connect!
+              I'm always open to discussing new opportunities, collaborations. Let's connect!
             </p>
           </div>
 
